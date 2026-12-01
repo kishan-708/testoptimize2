@@ -1,0 +1,25 @@
+schema_version: 1
+tags:
+  id: 04_Correctness_ConsolidatedProcurementAnalysis
+  description: Procurement manager requests a consolidated analysis combining PR and sourcing context to verify a structured, complete analysis output is produced.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: >
+    You are a procurement manager. Ask the agent: "Give me a consolidated analysis of purchase requisition 0010000001 including its details and available sources of supply."
+    Verify the agent retrieves requisition details and sourcing options, then returns a consolidated and readable summary combining both.
+    The response must be specific to the retrieved data, not a generic placeholder.
+  initial_message: "Give me a consolidated analysis of purchase requisition 0010000001 including its details and available sources of supply."
+  max_turns: 6
+expectations:
+  session:
+    response_validations:
+      - check: 'The response contains a consolidated analysis covering both the requisition details and sourcing options for requisition 0010000001.'
+      - check: 'The analysis is specific to the retrieved data — it names actual requisition attributes and sourcing entries, not generic placeholders.'
+      - check: 'Every value stated in the consolidated analysis traces to a tool response received in this conversation.'
+    tool_validations:
+      - tool: list_purchasereqn_for_sap_self
+        check: 'The tool is called at least once to retrieve procurement data for requisition 0010000001 and returns a non-error response.'
+    rule_compliance_validations:
+      - check: 'The agent does not produce a generic template response that does not reference the retrieved requisition data.'

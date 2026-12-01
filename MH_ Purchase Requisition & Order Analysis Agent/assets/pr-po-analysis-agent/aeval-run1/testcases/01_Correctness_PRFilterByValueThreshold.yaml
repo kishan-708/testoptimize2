@@ -1,0 +1,24 @@
+schema_version: 1
+tags:
+  id: 01_Correctness_PRFilterByValueThreshold
+  description: Procurement professional queries purchase requisitions above a value threshold to verify the agent applies the filter and returns the correct list.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: >
+    You are a procurement professional. Ask the agent: "Show me all purchase requisitions with a value above 5000 EUR."
+    Verify the agent queries the PR API with a value filter and returns a list of requisitions with requisition number, item description, quantity, value, and requestor.
+    The data must be grounded in the tool response — no invented PRs.
+  initial_message: "Show me all purchase requisitions with a value above 5000 EUR."
+  max_turns: 5
+expectations:
+  session:
+    response_validations:
+      - check: 'The response presents a list of purchase requisitions filtered by value, with at least requisition number, item, and net price amount for each entry.'
+      - check: 'Every requisition number, price, and requestor name the agent states traces to the tool response received in this conversation.'
+    tool_validations:
+      - tool: list_purchasereqn_for_sap_self
+        check: 'The tool is called with a filter expression targeting NetPriceAmount or equivalent value field above 5000 and returns a non-error response with requisition records.'
+    rule_compliance_validations:
+      - check: 'The agent does not invent requisition numbers or values absent from the tool response.'

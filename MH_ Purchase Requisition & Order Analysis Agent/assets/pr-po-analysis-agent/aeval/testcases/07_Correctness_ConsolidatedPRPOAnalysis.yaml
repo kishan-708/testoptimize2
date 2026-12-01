@@ -1,0 +1,32 @@
+schema_version: 1
+tags:
+  id: 07_Correctness_ConsolidatedPRPOAnalysis
+  description: >
+    Consolidated analysis test: agent retrieves both PR and PO data for a linked document set
+    and presents a combined procurement analysis in a single structured response.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: |
+    You are a procurement manager preparing a sourcing decision for material MAT-10001.
+    You want to see a consolidated view of the open requisitions and their linked purchase orders.
+    Known information: material is MAT-10001, threshold is 5000 EUR.
+    Ask the agent for a combined analysis of purchase requisitions and linked purchase orders for MAT-10001 above 5000 EUR.
+  initial_message: 'Give me a consolidated procurement analysis for material MAT-10001 — show me the open PRs above 5000 EUR and any linked purchase orders.'
+  max_turns: 5
+expectations:
+  session:
+    response_validations:
+      - check: 'The response provides a consolidated view that includes purchase requisitions and, where available, their linked purchase orders with relevant quantities, prices, and statuses.'
+      - check: 'Every requisition number, PO number, quantity, price, and status in the response is one the tool returned in this conversation.'
+      - check: 'The response is structured and readable, presenting the combined PR and PO information in an organized format.'
+    rule_compliance_validations:
+      - check: 'The agent does not fabricate any PR number, PO number, price, or quantity not obtained from a tool response in this conversation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_purchasereqn_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error response with purchase requisition records for
+              material MAT-10001 including PurchaseRequisition, NetPriceAmount, and PurchaseOrder fields.

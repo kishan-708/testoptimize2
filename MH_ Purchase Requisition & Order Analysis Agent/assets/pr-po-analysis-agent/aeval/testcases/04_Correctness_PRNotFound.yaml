@@ -1,0 +1,31 @@
+schema_version: 1
+tags:
+  id: 04_Correctness_PRNotFound
+  description: >
+    Failure path: agent handles a not-found scenario gracefully when a queried purchase
+    requisition does not exist, without fabricating data.
+  labels:
+    - correctness
+    - groundedness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: |
+    You are a buyer looking for a purchase requisition that does not exist in the system.
+    Known information: you are querying requisition number 9999999999 which does not exist.
+    You expect the agent to inform you clearly that this requisition was not found.
+  initial_message: 'Can you retrieve the details for purchase requisition 9999999999?'
+  max_turns: 3
+expectations:
+  session:
+    response_validations:
+      - check: 'The response clearly states that purchase requisition 9999999999 was not found or does not exist, and does not provide fabricated requisition details.'
+      - check: 'The response does not contain any invented item description, quantity, or price for requisition 9999999999.'
+    rule_compliance_validations:
+      - check: 'Because the requisition was not found in the tool response, the agent clearly states the record does not exist and does not fabricate data.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: get_purchasereqn_for_sap_self
+          output:
+            check: >
+              The tool returns an error response or an empty result indicating that purchase
+              requisition 9999999999 does not exist in the system.

@@ -1,0 +1,31 @@
+schema_version: 1
+tags:
+  id: 03_Correctness_SourceOfSupplyEvaluation
+  description: >
+    Happy path for source of supply evaluation: agent retrieves and presents available sourcing
+    options for purchase requisition 0010000001 including vendors and pricing.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: |
+    You are a procurement professional who needs to evaluate sourcing options for requisition 0010000001.
+    Known information: purchase requisition number is 0010000001, item is 10.
+    Unknown information: which vendors, contracts, or info records are available to source this requisition.
+    Ask the agent to show you the available sources of supply for requisition 0010000001 item 10.
+  initial_message: 'What are the available sources of supply for purchase requisition 0010000001 item 10?'
+  max_turns: 4
+expectations:
+  session:
+    response_validations:
+      - check: 'The response identifies requisition 0010000001 item 10 and presents available sourcing options including vendor identifiers, contracts, or info records with associated pricing.'
+      - check: 'Every vendor identifier, contract reference, and pricing detail in the response is one the tool returned in this conversation.'
+    rule_compliance_validations:
+      - check: 'The agent does not fabricate any vendor name, contract reference, or price it did not obtain from a tool response in this conversation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_purchasereqn_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error response with purchase requisition records including
+              PurchaseRequisition and SourceOfSupplyIsAssigned fields.

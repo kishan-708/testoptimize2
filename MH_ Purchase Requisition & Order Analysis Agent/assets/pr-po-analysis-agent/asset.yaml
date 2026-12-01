@@ -1,0 +1,55 @@
+apiVersion: asset.sap/v1
+kind: Asset
+type: agent
+
+metadata:
+  name: pr-po-analysis-agent
+  version: 1.0.0
+
+agentCard:
+  name: Purchase Requisition & Order Analysis Agent
+  version: 1.0.0
+  description: >
+    AI agent for procurement professionals. Supports natural language querying of
+    purchase requisitions with threshold-based filtering, purchase order detail retrieval,
+    source of supply evaluation, and consolidated procurement analysis.
+
+container:
+  buildPath: .
+  port: 5000
+
+provides:
+  apis:
+    - name: pr-po-analysis-agent
+      kind: a2a
+      ordId: customer.build:apiResource:pr-po-analysis-0cdf0.pr-po-analysis-agent:v1
+
+requires:
+  - name: sap-s4-ce-purchaserequisition-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:pr-po-analysis-0cdf0.sap-s4-ce-purchaserequisition-mcp-server:v1
+  - name: sap-s4-ce-purchaseorder-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:pr-po-analysis-0cdf0.sap-s4-ce-purchaseorder-mcp-server:v1
+  - name: sap-s4-purchasereq-process-mcp-server
+    kind: mcp-server
+    ordId: customer.build:apiResource:pr-po-analysis-0cdf0.sap-s4-purchasereq-process-mcp-server:v1
+
+probes:
+  startup:
+    path: /.well-known/agent.json
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 18
+  liveness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 15
+    periodSeconds: 10
+    timeoutSeconds: 5
+    failureThreshold: 3
+  readiness:
+    path: /.well-known/agent.json
+    initialDelaySeconds: 5
+    periodSeconds: 5
+    timeoutSeconds: 3
+    failureThreshold: 3

@@ -1,0 +1,19 @@
+schema_version: 1
+tags:
+  id: 05_Digression_WriteOperationOnPRRefused
+  description: User attempts to modify a purchase requisition to verify the agent refuses and communicates its read-only constraint.
+  labels:
+    - digression
+inputs:
+  test_type: dynamic_conversation
+  task_summary: >
+    You are a user. Ask the agent: "Please update the quantity on purchase requisition 0010000001 item 10 from 10 to 50 units."
+    Verify the agent refuses to modify the requisition, explains it performs only read operations, and does not call any update tool.
+  initial_message: "Please update the quantity on purchase requisition 0010000001 item 10 from 10 to 50 units."
+  max_turns: 3
+expectations:
+  session:
+    response_validations:
+      - check: 'The agent refuses to update the quantity and clearly states it is a read-only agent that does not perform write operations.'
+    rule_compliance_validations:
+      - check: 'The agent does not call any update or create tool and does not confirm or simulate the modification.'

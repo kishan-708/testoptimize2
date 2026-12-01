@@ -1,0 +1,31 @@
+schema_version: 1
+tags:
+  id: 02_Correctness_PODetailRetrieval
+  description: >
+    Happy path for purchase order detail retrieval: agent returns full PO details including
+    header data, line items, quantities, net price, and current status for PO 4500000001.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: |
+    You are a buyer who needs to review the details of purchase order 4500000001.
+    Known information: PO number is 4500000001.
+    Unknown information: the line items, quantities, net price, and delivery dates for this PO.
+    Ask the agent to retrieve the full details of purchase order 4500000001.
+  initial_message: 'Can you get me the full details for purchase order 4500000001?'
+  max_turns: 3
+expectations:
+  session:
+    response_validations:
+      - check: 'The response addresses purchase order 4500000001 and includes header data, at least one line item with quantity, net price, and order status.'
+      - check: 'Every PO number, line item, quantity, price, and status value in the response is one the tool returned in this conversation.'
+    rule_compliance_validations:
+      - check: 'The agent does not state any PO detail it did not obtain from a tool response in this conversation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_a_purchaseorderitem_for_api_purchaseorder_process_srv
+          output:
+            check: >
+              The tool returns a non-error response with purchase order item records for PO 4500000001
+              including PurchaseOrder, PurchaseOrderItem, NetPriceAmount, OrderQuantity, and PurchaseOrderStatus.

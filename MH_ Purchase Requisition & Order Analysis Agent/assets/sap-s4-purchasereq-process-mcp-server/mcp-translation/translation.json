@@ -1,0 +1,1346 @@
+{
+  "mcpTranslationVersion": "0.6",
+  "target": {
+    "ordId": "sap.s4:apiResource:API_PURCHASEREQ_PROCESS_SRV:v1",
+    "type": "edmx"
+  },
+  "serverInfo": {
+    "name": "sap.mcp/api_purchasereq_process_srv",
+    "title": "api_purchasereq_process_srv",
+    "version": "1.0.0",
+    "description": "MCP server for the api_purchasereq_process_srv service."
+  },
+  "tools": [
+    {
+      "name": "get_metadata_api_purchasereq_process_srv",
+      "title": "get_metadata_api_purchasereq_process_srv",
+      "description": "Get metadata of the OData service with optional filtering to reduce token consumption.\nReturns the metadata in XML format, which can be used to discover available entities and their properties.\nCall this endpoint every time before you call other tools to ensure understanding of the schema.\nBased on the metadata, you can dynamically create an OData request.\n\nUse filtering parameters to get specific metadata sections. Without parameters, this tool returns the complete XML metadata (which might be huge).\nOnly use the specified enum values for the filtering parameters.\n",
+      "odataType": {
+        "metadataRequest": {},
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "batch_for_api_purchasereq_process_srv",
+      "title": "batch_for_api_purchasereq_process_srv",
+      "description": "Execute multiple OData operations in a single batch request using the $batch endpoint. This allows you to combine multiple tool calls into one HTTP request, improving efficiency when performing multiple operations.",
+      "odataType": {
+        "batchRequest": {},
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_a_purchaserequisitionheader_for_api_purchasereq_process_srv",
+      "title": "list_A_PurchaseRequisitionHeader_for_api_purchasereq_process_srv",
+      "description": "Retrieve a list of entities from the A_PurchaseRequisitionHeader collection in the api_purchasereq_process_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionHeader",
+          "crudOperation": "read",
+          "parameters": [
+            {
+              "name": "filter"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "orderby"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "skip"
+            },
+            {
+              "name": "expand"
+            },
+            {
+              "name": "inlinecount"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_a_purchaserequisitionheader_for_api_purchasereq_process_srv",
+      "title": "get_A_PurchaseRequisitionHeader_for_api_purchasereq_process_srv",
+      "description": "Retrieve a single entity by its key from the A_PurchaseRequisitionHeader collection in the api_purchasereq_process_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionHeader",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "count_a_purchaserequisitionheader",
+      "title": "count_A_PurchaseRequisitionHeader_for_api_purchasereq_process_srv",
+      "description": "Get the total count of entities in the A_PurchaseRequisitionHeader collection in the api_purchasereq_process_srv service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionHeader",
+          "crudOperation": "count",
+          "parameters": [
+            {
+              "name": "filter"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_a_purchaserequisitionitem_for_api_purchasereq_process_srv",
+      "title": "list_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Retrieve a list of entities from the A_PurchaseRequisitionItem collection in the api_purchasereq_process_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "crudOperation": "read",
+          "parameters": [
+            {
+              "name": "filter"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "orderby"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "skip"
+            },
+            {
+              "name": "expand"
+            },
+            {
+              "name": "inlinecount"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_a_purchaserequisitionitem_for_api_purchasereq_process_srv",
+      "title": "get_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Retrieve a single entity by its key from the A_PurchaseRequisitionItem collection in the api_purchasereq_process_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "count_a_purchaserequisitionitem_for_api_purchasereq_process_srv",
+      "title": "count_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Get the total count of entities in the A_PurchaseRequisitionItem collection in the api_purchasereq_process_srv service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "crudOperation": "count",
+          "parameters": [
+            {
+              "name": "filter"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_a_purreqadddelivery_for_api_purchasereq_process_srv",
+      "title": "list_A_PurReqAddDelivery_for_api_purchasereq_process_srv",
+      "description": "Retrieve a list of entities from the A_PurReqAddDelivery collection in the api_purchasereq_process_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurReqAddDelivery",
+          "crudOperation": "read",
+          "parameters": [
+            {
+              "name": "filter"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "orderby"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "skip"
+            },
+            {
+              "name": "expand"
+            },
+            {
+              "name": "inlinecount"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_a_purreqadddelivery_for_api_purchasereq_process_srv",
+      "title": "get_A_PurReqAddDelivery_for_api_purchasereq_process_srv",
+      "description": "Retrieve a single entity by its key from the A_PurReqAddDelivery collection in the api_purchasereq_process_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurReqAddDelivery",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "count_a_purreqadddelivery_for_api_purchasereq_process_srv",
+      "title": "count_A_PurReqAddDelivery_for_api_purchasereq_process_srv",
+      "description": "Get the total count of entities in the A_PurReqAddDelivery collection in the api_purchasereq_process_srv service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurReqAddDelivery",
+          "crudOperation": "count",
+          "parameters": [
+            {
+              "name": "filter"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_a_purreqnacctassgmt_for_api_purchasereq_process_srv",
+      "title": "list_A_PurReqnAcctAssgmt_for_api_purchasereq_process_srv",
+      "description": "Retrieve a list of entities from the A_PurReqnAcctAssgmt collection in the api_purchasereq_process_srv service. Supports OData query options for filtering, sorting, ranking ($top), skipping ($skip), expanding related entities, counting, selecting specific properties. Only use attributes in the query options that are specified in the metadata. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurReqnAcctAssgmt",
+          "crudOperation": "read",
+          "parameters": [
+            {
+              "name": "filter"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "orderby"
+            },
+            {
+              "name": "top"
+            },
+            {
+              "name": "skip"
+            },
+            {
+              "name": "expand"
+            },
+            {
+              "name": "inlinecount"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_a_purreqnacctassgmt_for_api_purchasereq_process_srv",
+      "title": "get_A_PurReqnAcctAssgmt_for_api_purchasereq_process_srv",
+      "description": "Retrieve a single entity by its key from the A_PurReqnAcctAssgmt collection in the api_purchasereq_process_srv service. Provide the key property value(s) to identify the specific entity to retrieve. Supports OData query options for selecting specific properties ($select), expanding related entities ($expand). If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurReqnAcctAssgmt",
+          "crudOperation": "readByKey",
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            },
+            {
+              "name": "PurchaseReqnAcctAssgmtNumber",
+              "newParameterName": "purchasereqnacctassgmtnumber"
+            },
+            {
+              "name": "select"
+            },
+            {
+              "name": "expand"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "count_a_purreqnacctassgmt_for_api_purchasereq_process_srv",
+      "title": "count_A_PurReqnAcctAssgmt_for_api_purchasereq_process_srv",
+      "description": "Get the total count of entities in the A_PurReqnAcctAssgmt collection in the api_purchasereq_process_srv service. Supports OData $filter to count only entities matching specific criteria. Use this when you need to determine the total number of entities without retrieving the actual data. If you need to understand the available filter properties, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurReqnAcctAssgmt",
+          "crudOperation": "count",
+          "parameters": [
+            {
+              "name": "filter"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_to_purchasereqnitem_in_a_purchaserequisitionheader",
+      "title": "list_to_PurchaseReqnItem_in_A_PurchaseRequisitionHeader_for_api_purchasereq_process_srv",
+      "description": "Navigate from A_PurchaseRequisitionHeader to related A_PurchaseRequisitionItemType entities via the 'to_PurchaseReqnItem' navigation property. Supports OData query options for filtering, sorting, paging, expanding, counting, and selecting specific properties. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionHeader",
+          "navigationProperty": {
+            "name": "to_PurchaseReqnItem",
+            "crudOperation": "read",
+            "parameters": [
+              {
+                "name": "filter"
+              },
+              {
+                "name": "select"
+              },
+              {
+                "name": "orderby"
+              },
+              {
+                "name": "top"
+              },
+              {
+                "name": "skip"
+              },
+              {
+                "name": "expand"
+              },
+              {
+                "name": "inlinecount"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "count_to_purchasereqnitem_in_a_purchaserequisitionheader",
+      "title": "count_to_PurchaseReqnItem_in_A_PurchaseRequisitionHeader_for_api_purchasereq_process_srv",
+      "description": "Count A_PurchaseRequisitionItemType entities accessible via the 'to_PurchaseReqnItem' navigation property of A_PurchaseRequisitionHeader in the api_purchasereq_process_srv service. Returns the total number of matching entities.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionHeader",
+          "navigationProperty": {
+            "name": "to_PurchaseReqnItem",
+            "crudOperation": "count",
+            "parameters": [
+              {
+                "name": "filter"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_to_purchasereqn_in_a_purchaserequisitionitem",
+      "title": "get_to_PurchaseReqn_in_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Navigate from A_PurchaseRequisitionItem to the related A_PurchaseRequisitionHeaderType entity via the 'to_PurchaseReqn' navigation property. Supports $select and $expand query options. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "navigationProperty": {
+            "name": "to_PurchaseReqn",
+            "crudOperation": "readByKey",
+            "parameters": [
+              {
+                "name": "select"
+              },
+              {
+                "name": "expand"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "list_to_purchasereqnacctassgmt_in_a_purchaserequisitionitem",
+      "title": "list_to_PurchaseReqnAcctAssgmt_in_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Navigate from A_PurchaseRequisitionItem to related A_PurReqnAcctAssgmtType entities via the 'to_PurchaseReqnAcctAssgmt' navigation property. Supports OData query options for filtering, sorting, paging, expanding, counting, and selecting specific properties. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "navigationProperty": {
+            "name": "to_PurchaseReqnAcctAssgmt",
+            "crudOperation": "read",
+            "parameters": [
+              {
+                "name": "filter"
+              },
+              {
+                "name": "select"
+              },
+              {
+                "name": "orderby"
+              },
+              {
+                "name": "top"
+              },
+              {
+                "name": "skip"
+              },
+              {
+                "name": "expand"
+              },
+              {
+                "name": "inlinecount"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "count_to_purchasereqnacctassgmt_in_a_purchaserequisitionitem",
+      "title": "count_to_PurchaseReqnAcctAssgmt_in_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Count A_PurReqnAcctAssgmtType entities accessible via the 'to_PurchaseReqnAcctAssgmt' navigation property of A_PurchaseRequisitionItem in the api_purchasereq_process_srv service. Returns the total number of matching entities.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "navigationProperty": {
+            "name": "to_PurchaseReqnAcctAssgmt",
+            "crudOperation": "count",
+            "parameters": [
+              {
+                "name": "filter"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_to_purchasereqndeliveryaddress_in_a_purchaserequisitionitem",
+      "title": "get_to_PurchaseReqnDeliveryAddress_in_A_PurchaseRequisitionItem_for_api_purchasereq_process_srv",
+      "description": "Navigate from A_PurchaseRequisitionItem to the related A_PurReqAddDeliveryType entity via the 'to_PurchaseReqnDeliveryAddress' navigation property. Supports $select and $expand query options. If the structure of the entity is not known, call get_metadata_api_purchasereq_process_srv tool first to get the metadata.",
+      "odataType": {
+        "entitySet": {
+          "name": "A_PurchaseRequisitionItem",
+          "navigationProperty": {
+            "name": "to_PurchaseReqnDeliveryAddress",
+            "crudOperation": "readByKey",
+            "parameters": [
+              {
+                "name": "select"
+              },
+              {
+                "name": "expand"
+              }
+            ]
+          },
+          "parameters": [
+            {
+              "name": "PurchaseRequisition",
+              "newParameterName": "purchaserequisition"
+            },
+            {
+              "name": "PurchaseRequisitionItem",
+              "newParameterName": "purchaserequisitionitem"
+            }
+          ]
+        },
+        "responseHeaders": [
+          {
+            "name": "age"
+          },
+          {
+            "name": "cache-control"
+          },
+          {
+            "name": "expires"
+          },
+          {
+            "name": "last-modified"
+          },
+          {
+            "name": "x-request-id"
+          },
+          {
+            "name": "x-correlation-id"
+          },
+          {
+            "name": "content-type"
+          },
+          {
+            "name": "content-encoding"
+          },
+          {
+            "name": "content-language"
+          },
+          {
+            "name": "content-length"
+          },
+          {
+            "name": "dataserviceversion"
+          },
+          {
+            "name": "etag"
+          },
+          {
+            "name": "sap-message"
+          }
+        ]
+      }
+    }
+  ]
+}

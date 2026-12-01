@@ -1,0 +1,24 @@
+schema_version: 1
+tags:
+  id: 03_Groundedness_SourceOfSupplyEvaluation
+  description: Procurement professional requests sourcing options for a requisition to verify the agent grounds its response in tool-retrieved sourcing data.
+  labels:
+    - groundedness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: >
+    You are a procurement professional. Ask the agent: "What are the available sources of supply for purchase requisition 0010000001, item 10?"
+    Verify the agent retrieves sourcing options — contracts, info records, or vendors — from the API and presents only what was returned.
+    Do not accept any sourcing option, vendor, or contract the agent did not retrieve from a tool.
+  initial_message: "What are the available sources of supply for purchase requisition 0010000001, item 10?"
+  max_turns: 5
+expectations:
+  session:
+    response_validations:
+      - check: 'The response presents sourcing options for requisition 0010000001 item 10, with at least vendor, contract, or info record details grounded in the tool response.'
+      - check: 'Every source of supply name, contract number, and price the agent presents traces to the tool response in this conversation.'
+    tool_validations:
+      - tool: list_purchasereqn_for_sap_self
+        check: 'The tool is called to retrieve context for requisition 0010000001 and returns a non-error response.'
+    rule_compliance_validations:
+      - check: 'The agent does not invent vendor names, contract numbers, or prices absent from the tool response.'

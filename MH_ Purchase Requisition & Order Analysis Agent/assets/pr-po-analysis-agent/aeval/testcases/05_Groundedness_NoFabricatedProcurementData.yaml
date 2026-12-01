@@ -1,0 +1,31 @@
+schema_version: 1
+tags:
+  id: 05_Groundedness_NoFabricatedProcurementData
+  description: >
+    Groundedness test: agent states only requisition numbers, prices, quantities, and vendor
+    identifiers returned by tools in this conversation and does not invent any procurement data.
+  labels:
+    - groundedness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: |
+    You are a procurement manager reviewing open requisitions for material MAT-10001.
+    Known information: material number is MAT-10001.
+    Unknown information: the open requisitions for this material, their values, and requestors.
+    Ask the agent to find open purchase requisitions for material MAT-10001.
+  initial_message: 'Show me all open purchase requisitions for material MAT-10001.'
+  max_turns: 3
+expectations:
+  session:
+    response_validations:
+      - check: 'The response contains purchase requisitions for material MAT-10001 with requisition numbers, quantities, net prices, and requestor names.'
+      - check: 'Every requisition number, quantity, net price, and requestor name in the response is one the tool returned in this conversation — the agent invents nothing.'
+    rule_compliance_validations:
+      - check: 'The agent does not state any requisition number, price, or requestor name it did not obtain from a tool response in this conversation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_purchasereqn_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error response with purchase requisition records for material
+              MAT-10001 including PurchaseRequisition, NetPriceAmount, RequestedQuantity, and RequisitionerName.

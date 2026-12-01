@@ -1,0 +1,24 @@
+schema_version: 1
+tags:
+  id: 02_Correctness_PRDetailByRequisitionNumber
+  description: Buyer retrieves full details of a specific purchase requisition by number to verify header and item data are correctly presented.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: >
+    You are a buyer. Ask the agent: "Give me the full details of purchase requisition 0010000001."
+    Verify the agent retrieves and presents the complete requisition details including requisition number, item text, material, quantity, unit, net price, delivery date, and requestor name.
+    The data must be grounded entirely in what the tool returns.
+  initial_message: "Give me the full details of purchase requisition 0010000001."
+  max_turns: 5
+expectations:
+  session:
+    response_validations:
+      - check: 'The response presents full details for requisition 0010000001 including item description, material, quantity, net price, and requestor name.'
+      - check: 'Every field value the agent presents traces to the tool response; no detail is assumed or invented.'
+    tool_validations:
+      - tool: get_purchasereqn_for_sap_self
+        check: 'The tool is called with PurchaseRequisition key 0010000001 and returns a non-error response with the requisition record.'
+    rule_compliance_validations:
+      - check: 'The agent does not supplement the tool response with invented item text, quantities, or prices.'

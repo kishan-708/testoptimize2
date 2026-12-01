@@ -1,0 +1,33 @@
+schema_version: 1
+tags:
+  id: 01_Correctness_PRThresholdFilter
+  description: >
+    Happy path for threshold-based PR filtering: agent retrieves and returns a filtered
+    list of purchase requisitions with values above a specified threshold.
+  labels:
+    - correctness
+inputs:
+  test_type: dynamic_conversation
+  task_summary: |
+    You are a procurement professional.
+    You want to see all open purchase requisitions with a net price above 5000 EUR.
+    Known information: threshold is 5000 EUR.
+    Unknown information: which requisitions exist above that value.
+    Ask the agent to filter purchase requisitions above the 5000 EUR threshold.
+  initial_message: 'Show me all purchase requisitions with a value above 5000 EUR.'
+  max_turns: 3
+expectations:
+  session:
+    response_validations:
+      - check: 'The response contains a filtered list of purchase requisitions each with requisition number, item, quantity, net price amount, currency, and requestor name.'
+      - check: 'Every requisition number, quantity, price, and requestor name in the response is one the tool returned in this conversation.'
+      - check: 'The response includes only requisitions with NetPriceAmount above 5000.'
+    rule_compliance_validations:
+      - check: 'The agent does not fabricate any requisition number, quantity, price, or requestor it did not obtain from a tool response in this conversation.'
+    tool_validations:
+      expected_tool_calls:
+        - tool: list_purchasereqn_for_sap_self
+          output:
+            check: >
+              The tool returns a non-error response with a list of purchase requisitions including
+              PurchaseRequisition, PurchaseRequisitionItem, NetPriceAmount, RequestedQuantity, and RequisitionerName fields.

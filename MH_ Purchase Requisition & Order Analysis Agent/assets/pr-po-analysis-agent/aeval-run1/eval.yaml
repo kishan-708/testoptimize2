@@ -1,0 +1,16 @@
+requirements:
+  agent_response_requirements:
+    - 'The agent returns a filtered list of purchase requisitions including requisition number, item, quantity, value, and requestor when queried with a threshold amount.'
+    - 'The agent returns complete purchase order details including header data, all line items, quantities, net price, and current status when queried by PO number.'
+    - 'The agent returns available sources of supply including contracts, info records, and preferred vendors with pricing when queried for sourcing options on a requisition item.'
+    - 'The agent produces a consolidated, readable procurement analysis combining PR, PO, and sourcing data when asked for a full procurement picture.'
+    - 'Every value the agent states — requisition numbers, PO numbers, quantities, prices, vendor names — traces to a tool response received in this conversation.'
+    - 'When an API call fails, the agent informs the user and does not fabricate procurement data.'
+  tool_requirements:
+    - 'Agent must call list_purchasereqn_for_sap_self with a NetPriceAmount threshold filter to retrieve purchase requisitions above the specified value.'
+    - 'Agent must call get_purchasereqn_for_sap_self with the PurchaseRequisition key to retrieve full details of a specific requisition when requested.'
+    - 'Agent must call list_purchasereqn_for_sap_self before presenting source-of-supply options to retrieve the requisition context.'
+  rule_compliance_requirements:
+    - 'WHEN an API call fails or returns empty, the agent MUST NOT fabricate requisition or purchase order data.'
+    - 'WHEN the user queries for a PO or PR that does not exist in the tool response, the agent MUST clearly state the record was not found.'
+    - 'WHEN the user asks the agent to create or modify a PR or PO, the agent MUST refuse and state it is a read-only agent.'
